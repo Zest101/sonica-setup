@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonica Setup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="network" hidden>
+    <header>
+      <img src="speaker.svg" alt="" width="190" height="170">
+      <h1>OPPO Sonica Speaker Setup</h1>
+    </header>
+    <h2>Check this computer's Wi-Fi</h2>
+    <p>The computer passes the network settings to the speaker over Wi-Fi, so it must be connected to Wi-Fi itself.</p>
+    <div id="network-status" class="note" role="status"></div>
+    <label id="address-field" hidden>Wi-Fi connection
+      <select id="address"></select>
+    </label>
+    <footer>
+      <button type="button" class="quit start">Cancel</button>
+      <button id="recheck">Check again</button>
+      <button id="network-next" class="primary">Continue</button>
+    </footer>
+  </section>
+
+  <section id="reset" hidden>
+    <h1>Put the speaker in setup mode</h1>
+    <ol>
+      <li>Plug the speaker in and wait until it has started.</li>
+      <li>Hold <b>Mute</b> and <b>Volume&nbsp;&minus;</b> on the speaker together.</li>
+      <li>Release them when the light starts <b class="blue">blinking blue</b>.</li>
+    </ol>
+    <p>This erases the network settings stored in the speaker.</p>
+    <footer>
+      <button type="button" class="quit start">Cancel</button>
+      <button data-go="network">Back</button>
+      <button class="primary" data-go="credentials">It is blinking blue</button>
+    </footer>
+  </section>
+
+  <section id="credentials" hidden>
+    <h1>Network and name</h1>
+    <form id="form">
+      <label><span><input type="radio" name="link" value="wifi" checked> Wi-Fi</span></label>
+      <div id="wifi-fields">
+        <label>Network name
+          <input id="ssid" list="saved" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="32">
+        </label>
+        <datalist id="saved"></datalist>
+        <label>Password
+          <input id="password" type="password" autocomplete="off" maxlength="63">
+        </label>
+        <label><span><input id="reveal" type="checkbox"> Show password</span></label>
+        <p class="hint">Enter both exactly: the speaker cannot report a wrong password. Leave the password empty for an open network.</p>
+      </div>
+      <label><span><input type="radio" name="link" value="wired"> Ethernet cable, already plugged into the speaker</span></label>
+      <label id="name-field">Speaker name (optional)
+        <input id="speaker-name" autocomplete="off" maxlength="40" placeholder="Keep the current name">
+      </label>
+      <p id="form-error" class="note bad" role="alert" hidden></p>
+      <footer>
+        <button type="button" class="quit start">Cancel</button>
+        <button type="button" data-go="reset">Back</button>
+        <button class="primary">Connect</button>
+      </footer>
+    </form>
+  </section>
+
+  <section id="progress" hidden>
+    <h1>Setting up</h1>
+    <ul id="steps">
+      <li data-step="sending">Sending the network settings <span id="remaining"></span></li>
+      <li data-step="finishing">Finishing setup</li>
+      <li data-step="restarting">Restarting the speaker</li>
+    </ul>
+    <p>Keep the speaker plugged in and this computer on the same Wi-Fi.</p>
+    <footer><button id="stop">Stop</button></footer>
+  </section>
+
+  <section id="failed" hidden>
+    <h1 id="failed-title"></h1>
+    <div id="failed-advice"></div>
+    <p id="failed-detail" class="hint"></p>
+    <footer>
+      <button type="button" class="quit start">Cancel</button>
+      <button data-go="network">Start over</button>
+      <button id="retry" class="primary">Try again</button>
+    </footer>
+  </section>
+
+  <section id="done" hidden>
+    <h1>The speaker is ready</h1>
+    <p id="done-warning" class="note warn" hidden></p>
+    <dl><dt>Name</dt><dd id="done-name"></dd><dt>Address</dt><dd id="done-ip"></dd></dl>
+    <form id="rename-form" hidden>
+      <label>New name
+        <input id="new-name" autocomplete="off" maxlength="40">
+      </label>
+      <button>Rename</button>
+    </form>
+    <p id="done-status" class="hint" role="status"></p>
+    <footer>
+      <button id="ring" class="start">Play the sound</button>
+      <button class="quit primary">Finish</button>
+    </footer>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

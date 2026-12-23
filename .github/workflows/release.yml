@@ -1,0 +1,37 @@
+# Pushing a tag such as v0.1.0 builds everything and creates a draft release.
+# Review it on GitHub and publish it by hand.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Take the version from the tag
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          if ! printf %s "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "The tag must look like v1.2.3" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: go vet ./...
+      - run: go test ./...
+      - run: packaging/build.sh
+      - run: packaging/release.sh
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/*
+          --draft --prerelease --verify-tag --generate-notes
+          --title "Sonica Setup $VERSION"
