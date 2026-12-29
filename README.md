@@ -12,7 +12,8 @@ MediaTek. OPPO and Sonica are trademarks of their owners.
 
 ## What has been tested
 
-Everything was tested on **one speaker** (firmware Sonica-33-0511) and one Mac.
+Everything was tested on **one speaker** (firmware Sonica-33-0511), one Mac
+and one Windows 10 computer.
 
 | Part | State |
 |---|---|
@@ -21,7 +22,7 @@ Everything was tested on **one speaker** (firmware Sonica-33-0511) and one Mac.
 | `connect-ap` | unreliable, see [Known problems](#known-problems) |
 | `reset` | not tried |
 | Setup of a speaker connected with a cable | not tried with this version |
-| Windows | builds, but has **never been run** |
+| Windows 10 | works |
 | Sonica DAC | not tested, see below |
 
 Reports about other devices and systems are welcome.
